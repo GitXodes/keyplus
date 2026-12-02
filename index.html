@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEY+ auto llaves</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident workshop landing, built from the owner's business card
+   IDEA the KEY+ card itself: white ground, black key, orange arc and underline
+   PICTURE the real logo large in the first screen, with the orange underline
+   COLOUR white, black #111, orange #f5a000 as solid bands; one fixed light palette (brand is white)
+   TYPE Unbounded 900 (wide, heavy like the logo) + Golos Text (Latin + Cyrillic)
+   LAYOUT laptop: title and WhatsApp left, logo right; orange service band; phone: logo, title, buttons */
+:root{color-scheme:light;--bg:#fff;--ink:#111214;--mute:#555b62;--line:#e4e4e4;--card:#f6f6f4;--or:#f5a000;--or2:#ffb72b;--wa:#25d366}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.4vw,52px);font-weight:900}
+h2{font-size:clamp(26px,3.3vw,40px);font-weight:900;margin-bottom:14px}
+h3{font-size:18px;font-weight:700}
+p{margin:0 0 12px}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:10;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:10px max(5vw,16px)}
+.logo{font:900 24px Unbounded,sans-serif;text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--or)}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-left:auto}
+nav .links a{text-decoration:none;color:var(--mute);font-weight:500;padding:8px 0}
+nav .links a:hover{color:var(--ink)}
+.lang{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.lang button{font:700 14px "Golos Text",sans-serif;border:0;background:#fff;color:var(--ink);min-width:44px;min-height:40px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 22px;border-radius:12px;font:700 16px "Golos Text",sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.or{background:var(--or);color:#111}
+.btn.or:hover{background:var(--or2)}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.dk:hover{background:#2b2d31}
+.btn.ln{border-color:var(--ink);background:transparent}
+.btn svg{flex:none}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.lang button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px 48px;align-items:center}
+.hero .lead{font-size:18px;color:var(--mute);max-width:44ch;margin-top:16px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
+.phone{font:900 clamp(20px,2.4vw,30px) Unbounded,sans-serif;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
+.phone i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--or)}
+.logo-box img{width:100%;height:auto}
+.strip{background:var(--or);color:#111}
+.strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.strip .it{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}
+.strip .ic{width:56px;height:56px;border-radius:14px;background:#111;display:grid;place-items:center}
+.strip p{margin:4px 0 0;font-size:15px;color:#2a2205}
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 48px;align-items:end;margin-bottom:28px}
+.sec-head p{color:var(--mute)}
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.grp{border:2px solid var(--ink);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.grp.k{background:var(--ink);color:#fff}
+.grp.k li span{color:#c4c7cc}
+.grp .gh{display:flex;align-items:center;gap:14px}
+.grp .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--or)}
+.grp ul{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.grp li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}
+.grp li::before{content:"+";font:900 18px Unbounded,sans-serif;color:var(--or);line-height:1.3}
+.grp li b{display:block}
+.grp li span{color:var(--mute);font-size:15px}
+.extra{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}
+.extra div{background:var(--card);border-radius:14px;padding:18px}
+.extra b{display:block;margin-bottom:4px}
+.extra span{color:var(--mute);font-size:15px}
+.mob{background:var(--ink);color:#fff}
+.mob .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center}
+.mob p{color:#c4c7cc}
+.route{position:relative;height:clamp(200px,24vw,280px)}
+.route svg{position:absolute;inset:0;width:100%;height:100%}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 0;padding:0;margin:26px 0 0;counter-reset:s}
+.steps li{list-style:none;padding-right:20px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--or);color:#111;font:900 18px Unbounded,sans-serif;margin-bottom:14px;position:relative;z-index:1}
+.steps li::after{content:"";position:absolute;top:23px;left:48px;right:0;height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 10px,transparent 10px 16px)}
+.steps li:last-child::after{display:none}
+.steps p{color:var(--mute);font-size:15px}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:32px}
+details{border-bottom:2px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:700;font-size:17px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:900 22px Unbounded,sans-serif;color:var(--or);line-height:1}
+details[open] summary::after{content:"−"}
+details p{color:var(--mute)}
+.contact{background:var(--or)}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.cinfo dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 20px;margin:22px 0}
+.cinfo dt{color:#4a3a06}
+.cinfo dd{margin:0;font-weight:700;overflow-wrap:anywhere}
+.cinfo dd a{text-decoration:none;border-bottom:2px solid #111}
+form{background:#fff;border-radius:18px;padding:24px;display:grid;gap:10px;box-shadow:0 8px 0 #111}
+form label{font-weight:700;font-size:15px}
+input,select,textarea{width:100%;font:16px "Golos Text",sans-serif;padding:12px 14px;border-radius:10px;border:2px solid #cfcfcf;background:#fff;color:#111;min-height:50px}
+form .note{font-size:13px;color:var(--mute);margin:0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);font-size:14px}
+.wa-float{position:fixed;right:16px;bottom:16px;z-index:20;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px #0004}
+@keyframes drive{to{stroke-dashoffset:0}}
+.drive{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:drive 2.6s ease-out .3s forwards}
+@media(prefers-reduced-motion:reduce){.drive{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+@media(max-width:900px){.hero .wrap,.sec-head,.faq,.cgrid,.mob .wrap{grid-template-columns:minmax(0,1fr)}.hero .logo-box{order:-1}.extra{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.svc{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2)::after{display:none}nav .links{display:none}nav .lang{margin-left:auto}}
+@media(max-width:480px){.extra,.steps{grid-template-columns:minmax(0,1fr)}.steps li::after{display:none}nav .btn{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">KEY<span>+</span></a>
+  <div class="links"><a href="#services" data-i="n1">Servicios</a><a href="#mobile" data-i="n2">Servicio móvil</a><a href="#how" data-i="n3">Cómo trabajamos</a><a href="#faq" data-i="n4">Preguntas</a><a href="#contact" data-i="n5">Contacto</a></div>
+  <div class="lang" role="group" aria-label="Idioma / Язык"><button id="l-es" aria-pressed="true">ES</button><button id="l-ru" aria-pressed="false">RU</button></div>
+  <a class="btn or" href="https://wa.me/34641039966" data-i="nb">Escríbenos</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1 data-i="h1">Llaves de coche, aperturas y programación de centralitas</h1>
+    <p class="lead" data-i="lead">Fabricamos y programamos llaves, abrimos el vehículo cuando se han perdido todas las llaves y vamos donde esté tu coche.</p>
+    <div class="cta">
+      <a class="btn dk" href="https://wa.me/34641039966"><svg width="22" height="22" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg><span data-i="cta1">Pedir presupuesto</span></a>
+      <a class="btn ln" href="#services" data-i="cta2">Ver servicios</a>
+    </div>
+    <a class="phone" href="tel:+34641039966"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></i>+34 641 039 966</a>
+  </div>
+  <div class="logo-box">
+    <img src="logo.jpg" width="1400" height="558" alt="KEY+ Experto de auto llaves">
+  </div>
+</div></header>
+
+<section class="band strip"><div class="wrap">
+  <div class="it"><span class="ic"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="#f5a000" stroke-width="2.4"><rect x="4" y="3" width="13" height="20" rx="5"/><circle cx="10.5" cy="10" r="2"/><path d="M17 13h9v3h-3v3h-3v-3h-3"/></svg></span><div><h3 data-i="s1">Fabricación de llaves</h3><p data-i="s1p">Copias, llaves nuevas con chip y mandos a distancia.</p></div></div>
+  <div class="it"><span class="ic"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="#f5a000" stroke-width="2.4"><rect x="6" y="13" width="18" height="13" rx="3"/><path d="M10 13V9a5 5 0 0 1 9.6-2"/><circle cx="15" cy="19.5" r="2"/></svg></span><div><h3 data-i="s2">Pérdida total de llaves</h3><p data-i="s2p">Apertura del vehículo y llave nueva sin tener ninguna original.</p></div></div>
+  <div class="it"><span class="ic"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="#f5a000" stroke-width="2.4"><path d="M3 19h2l3-7h12l4 7h3v5H3z"/><circle cx="9" cy="24" r="2.5"/><circle cx="21" cy="24" r="2.5"/><path d="M15 3v5M12 6l3 3 3-3"/></svg></span><div><h3 data-i="s3">Servicio móvil</h3><p data-i="s3p">Vamos a tu casa, trabajo o carretera con todo el equipo.</p></div></div>
+</div></section>
+
+<section class="band" id="services"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-i="svh">Servicios</h2>
+    <p data-i="svp">Trabajamos con inmovilizadores, transpondedores y centralitas de la mayoría de marcas. Confirmamos la compatibilidad con tu coche por la matrícula o el número de bastidor.</p>
+  </div>
+  <div class="svc">
+    <article class="grp k">
+      <div class="gh"><span class="ic"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="2.4"><rect x="4" y="3" width="13" height="20" rx="5"/><circle cx="10.5" cy="9" r="2"/><circle cx="10.5" cy="16" r="2"/><path d="M17 13h9v3h-3v3h-3v-3h-3"/></svg></span><h3 data-i="g1">Llaves de coche</h3></div>
+      <ul>
+        <li><div><b data-i="k1">Copia de llave con chip</b><span data-i="k1p">Tallado de la hoja y programación del chip en el inmovilizador.</span></div></li>
+        <li><div><b data-i="k2">Clonación de transpondedor</b><span data-i="k2p">Copiamos el chip de tu llave a uno nuevo sin tocar la electrónica del coche.</span></div></li>
+        <li><div><b data-i="k3">Llave nueva con pérdida total</b><span data-i="k3p">Recuperamos el acceso a través del inmovilizador o la centralita, en tu ubicación.</span></div></li>
+        <li><div><b data-i="k4">Llaves inteligentes y keyless</b><span data-i="k4p">Programación de llaves nuevas y borrado de las perdidas para que no abran el coche.</span></div></li>
+        <li><div><b data-i="k5">Reparación de carcasas y mandos</b><span data-i="k5p">Carcasa nueva, botones y pila, con traslado de la placa y el chip.</span></div></li>
+      </ul>
+    </article>
+    <article class="grp">
+      <div class="gh"><span class="ic"><svg width="28" height="28" viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="2.4"><rect x="7" y="7" width="16" height="16" rx="2"/><rect x="11" y="11" width="8" height="8"/><path d="M11 3v4M15 3v4M19 3v4M11 23v4M15 23v4M19 23v4M3 11h4M3 15h4M3 19h4M23 11h4M23 15h4M23 19h4"/></svg></span><h3 data-i="g2">Centralitas y reprogramación</h3></div>
+      <ul>
+        <li><div><b data-i="e1">Reprogramación Stage 1</b><span data-i="e1p">Calibración del software con el hardware de serie: más potencia y par, entrega más suave.</span></div></li>
+        <li><div><b data-i="e2">Stage 2 y calibración a medida</b><span data-i="e2p">Para admisión y escape modificados, con registros en marcha.</span></div></li>
+        <li><div><b data-i="e3">Programación y sustitución de centralita</b><span data-i="e3p">Programación de unidad nueva o usada, traslado del inmovilizador, actualización.</span></div></li>
+        <li><div><b data-i="e4">Recuperación tras una mala programación</b><span data-i="e4p">Reanimamos la unidad y volvemos al software de fábrica.</span></div></li>
+        <li><div><b data-i="e5">Copia de seguridad siempre</b><span data-i="e5p">Guardamos el archivo original antes de cualquier cambio y te lo entregamos.</span></div></li>
+      </ul>
+    </article>
+  </div>
+  <div class="extra">
+    <div><b data-i="x1">Diagnosis</b><span data-i="x1p">Lectura de errores de todos los módulos y parámetros en vivo.</span></div>
+    <div><b data-i="x2">Electricidad del automóvil</b><span data-i="x2p">Fugas de corriente, cableado, conectores y sensores.</span></div>
+    <div><b data-i="x3">Inmovilizadores</b><span data-i="x3p">Reparación, sustitución y emparejamiento de módulos.</span></div>
+    <div><b data-i="x4">Equipamiento extra</b><span data-i="x4p">Alarmas, arranque remoto, cámaras y sensores de aparcamiento.</span></div>
+  </div>
+</div></section>
+
+<section class="band mob" id="mobile"><div class="wrap">
+  <div>
+    <h2 data-i="mh">Vamos donde está tu coche</h2>
+    <p data-i="mp1">Si has perdido todas las llaves o el coche no arranca, no hace falta grúa. Llegamos con el equipo de programación y hacemos el trabajo en el sitio.</p>
+    <p data-i="mp2">Escríbenos por WhatsApp con la ubicación, marca, modelo y año, y te decimos el precio y el tiempo de llegada.</p>
+    <a class="btn or" href="https://wa.me/34641039966" data-i="mb" style="margin-top:8px">Enviar ubicación por WhatsApp</a>
+  </div>
+  <div class="route" aria-hidden="true"><svg id="route"></svg></div>
+</div></section>
+
+<section class="band" id="how"><div class="wrap">
+  <h2 data-i="hh">Cómo trabajamos</h2>
+  <ol class="steps">
+    <li><h3 data-i="t1">Mensaje</h3><p data-i="t1p">Nos escribes marca, año y lo que necesitas. Con el bastidor comprobamos la compatibilidad al momento.</p></li>
+    <li><h3 data-i="t2">Diagnosis</h3><p data-i="t2p">Leemos los módulos y guardamos una copia de seguridad del software y del inmovilizador.</p></li>
+    <li><h3 data-i="t3">Trabajo</h3><p data-i="t3p">Hacemos la llave o la programación. El precio se acuerda antes y no cambia sin tu permiso.</p></li>
+    <li><h3 data-i="t4">Comprobación</h3><p data-i="t4p">Diagnosis final, prueba en carretera tras la reprogramación y entrega de todos los archivos.</p></li>
+  </ol>
+</div></section>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap faq">
+  <h2 data-i="fh">Preguntas frecuentes</h2>
+  <div id="faqlist"></div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap cgrid">
+  <div class="cinfo">
+    <h2 data-i="ch">Contacto</h2>
+    <p data-i="cp">Escríbenos y te respondemos con precio para tu coche.</p>
+    <dl>
+      <dt>WhatsApp</dt><dd><a href="https://wa.me/34641039966">+34 641 039 966</a></dd>
+      <dt data-i="cw">Web</dt><dd><a href="https://www.keyplus.pro">www.keyplus.pro</a></dd>
+      <dt data-i="cz">Zona</dt><dd data-i="czv">Servicio móvil en tu zona</dd>
+    </dl>
+  </div>
+  <form id="f" novalidate>
+    <label for="f-name" data-i="fn">Nombre</label>
+    <input id="f-name" autocomplete="name">
+    <label for="f-car" data-i="fc">Marca, modelo y año</label>
+    <input id="f-car" placeholder="Seat León 2019">
+    <label for="f-svc" data-i="fs">Servicio</label>
+    <select id="f-svc"></select>
+    <label for="f-msg" data-i="fm">Comentario</label>
+    <textarea id="f-msg" rows="3"></textarea>
+    <button class="btn dk" type="submit" data-i="fb">Enviar por WhatsApp</button>
+    <p class="note" data-i="fnote">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+  </form>
+</div></section>
+
+<footer class="band" style="padding-block:24px"><div class="wrap">
+  <a class="logo" href="#top">KEY<span>+</span></a>
+  <span data-i="ft">Experto de auto llaves · llaves, aperturas, centralitas</span>
+  <span data-i="ft2">Solo trabajamos con el titular del vehículo y su documentación</span>
+</div></footer>
+
+<a class="wa-float" href="https://wa.me/34641039966" aria-label="WhatsApp"><svg width="32" height="32" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg></a>
+
+<script>
+{
+const RU={n1:"Услуги",n2:"Выезд",n3:"Как работаем",n4:"Вопросы",n5:"Контакты",nb:"Написать",
+h1:"Автоключи, вскрытие авто и прошивка ЭБУ",lead:"Изготавливаем и программируем ключи, открываем автомобиль при утере всех ключей и приезжаем туда, где стоит машина.",cta1:"Узнать цену",cta2:"Все услуги",
+s1:"Изготовление ключей",s1p:"Дубликаты, новые ключи с чипом и пульты.",s2:"Утеря всех ключей",s2p:"Вскрытие автомобиля и новый ключ без оригинала.",s3:"Выездной сервис",s3p:"Приедем домой, на работу или на трассу со всем оборудованием.",
+svh:"Услуги",svp:"Работаем с иммобилайзерами, транспондерами и блоками управления большинства марок. Совместимость с вашей машиной проверим по номеру или VIN.",
+g1:"Автомобильные ключи",k1:"Дубликат ключа с чипом",k1p:"Нарезка лезвия и прописка чипа в иммобилайзер.",k2:"Клонирование транспондера",k2p:"Копируем чип вашего ключа на новый, не трогая электронику машины.",k3:"Новый ключ при утере всех",k3p:"Восстанавливаем доступ через иммобилайзер или ЭБУ, на месте.",k4:"Смарт-ключи и keyless",k4p:"Прописка новых ключей и удаление утерянных, чтобы ими нельзя было открыть машину.",k5:"Ремонт корпусов и пультов",k5p:"Новый корпус, кнопки и батарейка, перенос платы и чипа.",
+g2:"ЭБУ и чип-тюнинг",e1:"Чип-тюнинг Stage 1",e1p:"Калибровка прошивки под стандартное железо: больше мощности и момента, ровнее тяга.",e2:"Stage 2 и индивидуальная калибровка",e2p:"Под доработанный впуск и выпуск, с логированием на ходу.",e3:"Программирование и замена ЭБУ",e3p:"Прошивка нового или б/у блока, перенос иммобилайзера, обновление ПО.",e4:"Восстановление после неудачной прошивки",e4p:"Оживляем блок и возвращаем заводское ПО.",e5:"Всегда резервная копия",e5p:"Сохраняем оригинальный файл до любых изменений и отдаём его вам.",
+x1:"Диагностика",x1p:"Чтение ошибок всех блоков и живые параметры.",x2:"Автоэлектрика",x2p:"Утечки тока, проводка, разъёмы и датчики.",x3:"Иммобилайзеры",x3p:"Ремонт, замена и согласование блоков.",x4:"Доп. оборудование",x4p:"Сигнализации, автозапуск, камеры и парктроники.",
+mh:"Приедем туда, где ваша машина",mp1:"Если потеряны все ключи или машина не заводится, эвакуатор не нужен. Приезжаем с оборудованием и делаем всё на месте.",mp2:"Напишите в WhatsApp локацию, марку, модель и год, и мы назовём цену и время приезда.",mb:"Отправить локацию в WhatsApp",
+hh:"Как мы работаем",t1:"Сообщение",t1p:"Вы пишете марку, год и что нужно. По VIN сразу проверим совместимость.",t2:"Диагностика",t2p:"Считываем блоки и сохраняем резервную копию ПО и данных иммобилайзера.",t3:"Работа",t3p:"Делаем ключ или прошивку. Цену согласуем заранее и без вас не меняем.",t4:"Проверка",t4p:"Финальная диагностика, тест-драйв после тюнинга и передача всех файлов.",
+fh:"Частые вопросы",ch:"Контакты",cp:"Напишите нам, и мы ответим с ценой для вашей машины.",cw:"Сайт",cz:"Зона",czv:"Выезд по вашему району",
+fn:"Имя",fc:"Марка, модель и год",fs:"Услуга",fm:"Комментарий",fb:"Отправить в WhatsApp",fnote:"Откроется WhatsApp с готовым сообщением.",
+ft:"Эксперт по автоключам · ключи, вскрытие, ЭБУ",ft2:"Работаем только с владельцем автомобиля по документам"};
+const FAQ={es:[
+ ["¿Podéis hacer una llave si he perdido todas?","Sí. Recuperamos el acceso a través del inmovilizador o la centralita. Normalmente vamos hasta el coche y necesitamos la documentación del vehículo."],
+ ["¿Qué diferencia hay entre clonar y programar una llave?","La clonación copia el chip de tu llave y el coche no nota la diferencia. La programación añade una llave nueva a la memoria del inmovilizador y permite borrar las perdidas."],
+ ["¿La reprogramación daña el motor?","El Stage 1 trabaja dentro del margen del hardware de serie. Revisamos el estado del motor antes y guardamos siempre el archivo original para volver a él cuando quieras."],
+ ["¿Cuánto se tarda?","Una copia de llave suele llevar de 30 minutos a una hora. Una reprogramación, de 2 a 4 horas con la diagnosis. La pérdida total puede llevar más según el modelo."],
+ ["¿Anuláis el catalizador, el FAP o la EGR?","No. Desactivar sistemas anticontaminación incumple la normativa, así que no hacemos esos trabajos."]],
+ru:[
+ ["Можно сделать ключ, если потеряны все?","Да. Доступ восстанавливается через иммобилайзер или ЭБУ. Обычно мы приезжаем к машине, нужны документы на автомобиль."],
+ ["Чем клонирование отличается от прописки ключа?","Клон копирует чип вашего ключа, машина не видит разницы. Прописка добавляет новый ключ в память иммобилайзера и позволяет удалить утерянные."],
+ ["Не навредит ли чип-тюнинг двигателю?","Stage 1 работает в пределах запаса заводского железа. Перед прошивкой проверяем двигатель и всегда сохраняем оригинальный файл, вернуться к нему можно в любой момент."],
+ ["Сколько времени занимает работа?","Дубликат ключа обычно от 30 минут до часа, чип-тюнинг от 2 до 4 часов вместе с диагностикой. При утере всех ключей может уйти больше, зависит от модели."],
+ ["Удаляете катализатор, сажевый фильтр или EGR?","Нет. Отключение экологических систем нарушает закон, такие работы мы не делаем."]]};
+const els=[...document.querySelectorAll("[data-i]")];
+const ES={};els.forEach(e=>ES[e.dataset.i]=e.textContent);
+const svcKeys=["k1","k2","k3","k4","k5","e1","e2","e3","e4","x1","x2"];
+let lang="es";
+const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const s=document.getElementById("route");
+const draw=()=>{
+ const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+ const x0=W*0.1,y0=H*0.74,x1=W*0.86,y1=H*0.34;
+ const d=`M${x0} ${y0} C ${W*0.35} ${y0}, ${W*0.3} ${H*0.25}, ${W*0.55} ${H*0.42} S ${W*0.75} ${y1}, ${x1} ${y1}`;
+ s.innerHTML=`
+ <path d="${d}" fill="none" stroke="#2c2e33" stroke-width="18" stroke-linecap="round"/>
+ <path d="${d}" fill="none" stroke="#55585e" stroke-width="2" stroke-dasharray="10 12"/>
+ <path id="rp" class="drive" d="${d}" fill="none" stroke="#f5a000" stroke-width="6" stroke-linecap="round"/>
+ <g transform="translate(${x0} ${y0})"><circle r="22" fill="#f5a000"/><path d="M-12 4h3l3-7h12l4 7h2v5h-24z" fill="#111"/></g>
+ <g transform="translate(${x1} ${y1-34})"><path d="M0 34c-12-14-18-22-18-30a18 18 0 0 1 36 0c0 8-6 16-18 30z" fill="#fff"/><circle cy="2" r="7" fill="#111"/></g>
+ <text x="${x0}" y="${y0+44}" text-anchor="middle" font-size="14" font-weight="700" fill="#f5a000" font-family="Golos Text,sans-serif">KEY+</text>
+ <text x="${x1}" y="${y1+30}" text-anchor="middle" font-size="14" fill="#fff" font-family="Golos Text,sans-serif">${lang==="ru"?"ваша машина":"tu coche"}</text>`;
+ const p=document.getElementById("rp");p.style.setProperty("--len",Math.ceil(p.getTotalLength()));
+};
+const apply=l=>{
+ lang=l;const D=l==="ru"?RU:ES;
+ els.forEach(e=>{const v=D[e.dataset.i];if(v)e.textContent=v});
+ document.documentElement.lang=l;
+ document.getElementById("l-es").setAttribute("aria-pressed",l==="es");
+ document.getElementById("l-ru").setAttribute("aria-pressed",l==="ru");
+ document.getElementById("faqlist").innerHTML=FAQ[l].map(([q,a],i)=>`<details${i===0?" open":""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
+ document.getElementById("f-svc").innerHTML=svcKeys.map(k=>`<option>${esc(D[k])}</option>`).join("")+`<option>${l==="ru"?"Другое":"Otro"}</option>`;
+ try{localStorage.setItem("kp-lang",l)}catch(e){}
+ draw();
+};
+document.getElementById("l-es").addEventListener("click",()=>apply("es"));
+document.getElementById("l-ru").addEventListener("click",()=>apply("ru"));
+let saved="es";try{saved=localStorage.getItem("kp-lang")||"es"}catch(e){}
+apply(saved==="ru"?"ru":"es");
+const ro=new ResizeObserver(draw);ro.observe(s);
+
+document.getElementById("f").addEventListener("submit",e=>{
+ e.preventDefault();
+ const g=id=>document.getElementById(id).value.trim();
+ const L=lang==="ru"?["Здравствуйте! Меня зовут","Авто","Услуга","Комментарий"]:["Hola, soy","Coche","Servicio","Comentario"];
+ const msg=[`${L[0]} ${g("f-name")}`,`${L[1]}: ${g("f-car")}`,`${L[2]}: ${g("f-svc")}`,g("f-msg")?`${L[3]}: ${g("f-msg")}`:""].filter(Boolean).join("\n");
+ const a=document.createElement("a");a.href="https://wa.me/34641039966?text="+encodeURIComponent(msg);a.target="_blank";a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+});
+}
+</script>
+</body>
+</html>
