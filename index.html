@@ -16,7 +16,8 @@
 :root{color-scheme:light;--bg:#fff;--ink:#111214;--mute:#555b62;--line:#e4e4e4;--card:#f6f6f4;--or:#f5a000;--or2:#ffb72b;--wa:#25d366}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+html{background:#fff}
+body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
 h1{font-size:clamp(30px,4.4vw,52px);font-weight:900}
 h2{font-size:clamp(26px,3.3vw,40px);font-weight:900;margin-bottom:14px}
@@ -24,6 +25,8 @@ h3{font-size:18px;font-weight:700}
 p{margin:0 0 12px}
 a{color:inherit}
 img{max-width:100%;display:block}
+.page-bg{position:fixed;inset:0;z-index:-1;background:url(car-bg.jpg) 50% 62%/cover no-repeat;pointer-events:none}
+.page-bg::after{content:"";position:absolute;inset:0;background:#ffffffc7}
 .wrap{max-width:1240px;margin:0 auto}
 .band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
 nav{position:sticky;top:0;z-index:10;background:#fffffff2;backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -49,7 +52,7 @@ nav .links a:hover{color:var(--ink)}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 18px}
 .phone{font:900 clamp(20px,2.4vw,30px) Unbounded,sans-serif;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:12px}
 .phone i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--or)}
-.logo-box img{width:100%;height:auto}
+.logo-box img{width:100%;height:auto;mix-blend-mode:multiply}
 .strip{background:var(--or);color:#111}
 .strip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .strip .it{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:start}
@@ -111,6 +114,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 </style>
 </head>
 <body>
+<div class="page-bg" aria-hidden="true"></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">KEY<span>+</span></a>
   <div class="links"><a href="#services" data-i="n1">Servicios</a><a href="#mobile" data-i="n2">Servicio móvil</a><a href="#how" data-i="n3">Cómo trabajamos</a><a href="#faq" data-i="n4">Preguntas</a><a href="#contact" data-i="n5">Contacto</a></div>
@@ -118,7 +122,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   <a class="btn or" href="https://wa.me/34641039966" data-i="nb">Escríbenos</a>
 </div></nav>
 
-<header class="band hero" id="top"><div class="wrap">
+<header class="band hero" id="top">
+<div class="wrap">
   <div>
     <h1 data-i="h1">Llaves de coche, aperturas y programación de centralitas</h1>
     <p class="lead" data-i="lead">Fabricamos y programamos llaves, abrimos el vehículo cuando se han perdido todas las llaves y vamos donde esté tu coche.</p>
