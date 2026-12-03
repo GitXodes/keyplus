@@ -19,9 +19,12 @@ html{scroll-behavior:smooth;scroll-padding-top:76px}
 html{background:#fff}
 body{margin:0;background:transparent;color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
-h1{font-size:clamp(30px,4.4vw,52px);font-weight:900}
+h1{font-size:clamp(30px,4.4vw,42px);font-weight:900}
 h2{font-size:clamp(26px,3.3vw,40px);font-weight:900;margin-bottom:14px}
 h3{font-size:18px;font-weight:700}
+.hl{display:grid;gap:.22em}
+.hl span{display:flex;align-items:center;gap:.45em}
+.hl span::before{content:"";flex:none;width:.28em;height:.28em;border-radius:50%;background:var(--or)}
 p{margin:0 0 12px}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -134,8 +137,10 @@ form .note{font-size:13px;color:var(--mute);margin:0}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;color:var(--mute);font-size:14px}
 .wa-float{position:fixed;right:16px;bottom:16px;z-index:20;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 18px #0004}
 @keyframes drive{to{stroke-dashoffset:0}}
-.drive{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:drive 2.6s ease-out .3s forwards}
-@media(prefers-reduced-motion:reduce){.drive{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+.drive{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.route.go .drive{animation:drive 2.6s ease-out .3s forwards}
+.route.done .drive{animation:none;stroke-dashoffset:0}
+@media(prefers-reduced-motion:reduce){.drive,.route.go .drive{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
 @media(max-width:900px){.hero .wrap,.sec-head,.faq,.cgrid,.mob .wrap{grid-template-columns:minmax(0,1fr)}.hero .logo-box{order:-1}.extra{grid-template-columns:repeat(2,minmax(0,1fr))}.strip .wrap{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.svc{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2)::after{display:none}nav .links{display:none}nav .lang{margin-left:auto}}
 @media(max-width:480px){.extra,.steps{grid-template-columns:minmax(0,1fr)}.steps li::after{display:none}nav .btn{display:none}}
@@ -153,13 +158,13 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <header class="band hero" id="top">
 <div class="wrap">
   <div>
-    <h1 data-i="h1">Llaves de coche, aperturas y programación de centralitas</h1>
+    <h1 class="hl"><span data-i="h1a">Llaves de coche</span><span data-i="h1b">Aperturas de emergencia</span><span data-i="h1c">Programación de centralitas</span></h1>
     <p class="lead" data-i="lead">Fabricamos y programamos llaves, abrimos el vehículo cuando se han perdido todas las llaves y vamos donde esté tu coche.</p>
     <div class="cta">
       <a class="btn dk" href="https://wa.me/34641039966"><svg width="22" height="22" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg><span data-i="cta1">Pedir presupuesto</span></a>
       <a class="btn ln" href="#services" data-i="cta2">Ver servicios</a>
     </div>
-    <a class="phone" href="tel:+34641039966"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></i>+34 641 039 966</a>
+    <a class="phone" href="tel:+34641039966"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.4"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></svg></i>+34 641 03 99 66</a>
   </div>
   <div class="logo-box">
     <img src="logo.jpg" width="1400" height="558" alt="KEY+ Experto de auto llaves">
@@ -258,7 +263,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     <h2 data-i="ch">Contacto</h2>
     <p data-i="cp">Escríbenos y te respondemos con precio para tu coche.</p>
     <dl>
-      <dt>WhatsApp</dt><dd><a href="https://wa.me/34641039966">+34 641 039 966</a></dd>
+      <dt>WhatsApp</dt><dd><a href="https://wa.me/34641039966">+34 641 03 99 66</a></dd>
       <dt data-i="cw">Web</dt><dd><a href="https://www.keyplus.pro">www.keyplus.pro</a></dd>
       <dt data-i="cz">Zona</dt><dd data-i="czv">Servicio móvil en tu zona</dd>
     </dl>
@@ -288,7 +293,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <script>
 {
 const RU={n6:"Марки",n7:"Работы",bh:"Марки, с которыми работаем",bp:"Ключи, пульты и ЭБУ для самых популярных марок. Если вашей нет в списке, напишите: проверим по VIN.",bl:"Найдите свою марку или модель",be:"В списке нет, но напишите нам: возможны и многие другие марки.",wh:"Наши работы",wp:"До и после, изготовленные ключи и выезды.",gn:"Во вкладках «Ключи» и «Выезды» пока места под фото.",n1:"Услуги",n2:"Выезд",n3:"Как работаем",n4:"Вопросы",n5:"Контакты",nb:"Написать",
-h1:"Автоключи, вскрытие авто и прошивка ЭБУ",lead:"Изготавливаем и программируем ключи, открываем автомобиль при утере всех ключей и приезжаем туда, где стоит машина.",cta1:"Узнать цену",cta2:"Все услуги",
+h1a:"Автоключи",h1b:"Аварийное вскрытие авто",h1c:"Прошивка ЭБУ",lead:"Изготавливаем и программируем ключи, открываем автомобиль при утере всех ключей и приезжаем туда, где стоит машина.",cta1:"Узнать цену",cta2:"Все услуги",
 s1:"Изготовление ключей",s1p:"Дубликаты, новые ключи с чипом и пульты.",s2:"Утеря всех ключей",s2p:"Вскрытие автомобиля и новый ключ без оригинала.",s3:"Выездной сервис",s3p:"Приедем домой, на работу или на трассу со всем оборудованием.",
 svh:"Услуги",svp:"Работаем с иммобилайзерами, транспондерами и блоками управления большинства марок. Совместимость с вашей машиной проверим по номеру или VIN.",
 g1:"Автомобильные ключи",k1:"Дубликат ключа с чипом",k1p:"Нарезка лезвия и прописка чипа в иммобилайзер.",k2:"Клонирование транспондера",k2p:"Копируем чип вашего ключа на новый, не трогая электронику машины.",k3:"Новый ключ при утере всех",k3p:"Восстанавливаем доступ через иммобилайзер или ЭБУ, на месте.",k4:"Смарт-ключи и keyless",k4p:"Прописка новых ключей и удаление утерянных, чтобы ими нельзя было открыть машину.",k5:"Ремонт корпусов и пультов",k5p:"Новый корпус, кнопки и батарейка, перенос платы и чипа.",
@@ -339,10 +344,10 @@ bq.addEventListener("input",()=>{const q=norm(bq.value.trim());let n=0;bl.queryS
 const GT={es:[["all","Todos"],["ba","Antes y después"],["key","Llaves"],["out","Salidas"]],ru:[["all","Все"],["ba","До и после"],["key","Ключи"],["out","Выезды"]]};
 const GI=[
  {t:"ba",img:"works/ba1.jpg",es:["Llave plegable renovada","Carcasa gastada sustituida, placa y chip trasladados"],ru:["Обновлённый выкидной ключ","Замена изношенного корпуса, перенос платы и чипа"]},
- {t:"ba",img:"works/ba2.jpg",es:["Mando de tres botones","Carcasa, botones y hoja nuevos"],ru:["Пульт на три кнопки","Новый корпус, кнопки и лезвие"]},
+ {t:"ba",img:"works/bmw-smart.jpg",es:["BMW","Llave inteligente de tres botones sustituida por una nueva"],ru:["BMW","Изношенный смарт-ключ на три кнопки заменён новым"]},
  {t:"ba",img:"works/ford.jpg",es:["Ford","Mando antiguo sustituido por uno nuevo programado"],ru:["Ford","Старый брелок заменён новым с пропиской"]},
  {t:"ba",img:"works/toyota.jpg",es:["Toyota","Llave nueva con carcasa original y chip programado"],ru:["Toyota","Новый ключ в корпусе с родным логотипом и прописанным чипом"]},
- {t:"ba",img:"works/bmw.jpg",es:["BMW","Llave antigua cambiada por una de nuevo estilo"],ru:["BMW","Старый ключ заменён на ключ нового образца"]},
+ {t:"ba",img:"works/peugeot.jpg",es:["Peugeot","Llave plegable gastada sustituida por una nueva"],ru:["Peugeot","Изношенный выкидной ключ заменён новым"]},
  {t:"ba",img:"works/mercedes.jpg",es:["Mercedes-Benz","Llave inteligente nueva programada"],ru:["Mercedes-Benz","Новый смарт-ключ с пропиской"]},
  {t:"key",es:["Llave con mando programada","Copia con chip y botones"],ru:["Ключ с пультом","Дубликат с чипом и кнопками"]},
  {t:"key",es:["Llave inteligente keyless","Programación y borrado de la perdida"],ru:["Смарт-ключ keyless","Прописка и удаление утерянного"]},
@@ -373,6 +378,9 @@ document.getElementById("l-ru").addEventListener("click",()=>apply("ru"));
 let saved="es";try{saved=localStorage.getItem("kp-lang")||"es"}catch(e){}
 apply(saved==="ru"?"ru":"es");
 const ro=new ResizeObserver(draw);ro.observe(s);
+const rt=s.parentElement;
+rt.addEventListener("animationend",()=>rt.classList.add("done"));
+if("IntersectionObserver" in window){const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){rt.classList.add("go");io.disconnect()}},{threshold:.5});io.observe(rt)}else rt.classList.add("done");
 
 document.getElementById("f").addEventListener("submit",e=>{
  e.preventDefault();
