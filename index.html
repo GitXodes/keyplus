@@ -80,6 +80,34 @@ nav .links a:hover{color:var(--ink)}
 .mob p{color:#c4c7cc}
 .route{position:relative;height:clamp(200px,24vw,280px)}
 .route svg{position:absolute;inset:0;width:100%;height:100%}
+.brands-band{background:#ffffffd9}
+.bsearch{max-width:360px;margin-bottom:18px}
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.brand{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.brand b{font:900 17px Unbounded,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
+.brand b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--or);flex:none}
+.brand span{color:var(--mute);font-size:14px}
+.brand[hidden]{display:none}
+.bempty{color:var(--mute);display:none}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tabs button{font:600 15px "Golos Text",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.tabs button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.ph{margin:0;border-radius:16px;overflow:hidden;background:#fff;border:2px solid var(--ink)}
+.ph .img{aspect-ratio:3/2;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#f4f4f2 0 14px,#ebebe8 14px 28px);position:relative}
+.ph .img.pic{display:block;aspect-ratio:3/2;background:#2a2b2e}
+.ph .img.pic img{width:100%;height:100%;object-fit:cover}
+.ph .tag{position:absolute;bottom:10px;font:700 13px "Golos Text",sans-serif;font-style:normal;padding:4px 10px;border-radius:999px;background:#111;color:#fff}
+.ph .tag.l{left:10px}
+.ph .tag.r{right:10px;background:var(--or);color:#111}
+.ph figcaption{padding:12px 14px;font-size:15px}
+.ph figcaption b{display:block}
+.ph figcaption span{color:var(--mute);font-size:14px}
+.ph[hidden]{display:none}
+.gnote{font-size:14px;color:var(--mute);margin-top:12px}
+@media(max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.gal{grid-template-columns:minmax(0,1fr)}}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 0;padding:0;margin:26px 0 0;counter-reset:s}
 .steps li{list-style:none;padding-right:20px;position:relative}
 .steps li::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--or);color:#111;font:900 18px Unbounded,sans-serif;margin-bottom:14px;position:relative;z-index:1}
@@ -117,7 +145,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <div class="page-bg" aria-hidden="true"></div>
 <nav><div class="wrap">
   <a class="logo" href="#top">KEY<span>+</span></a>
-  <div class="links"><a href="#services" data-i="n1">Servicios</a><a href="#mobile" data-i="n2">Servicio móvil</a><a href="#how" data-i="n3">Cómo trabajamos</a><a href="#faq" data-i="n4">Preguntas</a><a href="#contact" data-i="n5">Contacto</a></div>
+  <div class="links"><a href="#services" data-i="n1">Servicios</a><a href="#brands" data-i="n6">Marcas</a><a href="#works" data-i="n7">Trabajos</a><a href="#mobile" data-i="n2">Servicio móvil</a><a href="#faq" data-i="n4">Preguntas</a><a href="#contact" data-i="n5">Contacto</a></div>
   <div class="lang" role="group" aria-label="Idioma / Язык"><button id="l-es" aria-pressed="true">ES</button><button id="l-ru" aria-pressed="false">RU</button></div>
   <a class="btn or" href="https://wa.me/34641039966" data-i="nb">Escríbenos</a>
 </div></nav>
@@ -179,6 +207,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   </div>
 </div></section>
 
+<section class="band brands-band" id="brands"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-i="bh">Marcas con las que trabajamos</h2>
+    <p data-i="bp">Llaves, mandos y centralitas para las marcas más habituales. Si no ves la tuya, escríbenos: lo comprobamos por el bastidor.</p>
+  </div>
+  <label for="bq" data-i="bl" style="display:block;font-weight:700;margin-bottom:6px">Busca tu marca o modelo</label>
+  <input id="bq" class="bsearch" type="search" placeholder="León, Golf, Corolla…" autocomplete="off">
+  <div class="brands" id="brands-list"></div>
+  <p class="bempty" id="bempty" data-i="be">No está en la lista, pero escríbenos: muchas marcas más son posibles.</p>
+</div></section>
+
 <section class="band mob" id="mobile"><div class="wrap">
   <div>
     <h2 data-i="mh">Vamos donde está tu coche</h2>
@@ -187,6 +226,16 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     <a class="btn or" href="https://wa.me/34641039966" data-i="mb" style="margin-top:8px">Enviar ubicación por WhatsApp</a>
   </div>
   <div class="route" aria-hidden="true"><svg id="route"></svg></div>
+</div></section>
+
+<section class="band" id="works"><div class="wrap">
+  <div class="sec-head">
+    <h2 data-i="wh">Nuestros trabajos</h2>
+    <p data-i="wp">Antes y después, llaves hechas y salidas a domicilio.</p>
+  </div>
+  <div class="tabs" role="group" aria-label="Filtro" id="gtabs"></div>
+  <div class="gal" id="gal"></div>
+  <p class="gnote" data-i="gn">En las pestañas «Llaves» y «Salidas» hay espacios de muestra hasta tener fotos.</p>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
@@ -238,7 +287,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 
 <script>
 {
-const RU={n1:"Услуги",n2:"Выезд",n3:"Как работаем",n4:"Вопросы",n5:"Контакты",nb:"Написать",
+const RU={n6:"Марки",n7:"Работы",bh:"Марки, с которыми работаем",bp:"Ключи, пульты и ЭБУ для самых популярных марок. Если вашей нет в списке, напишите: проверим по VIN.",bl:"Найдите свою марку или модель",be:"В списке нет, но напишите нам: возможны и многие другие марки.",wh:"Наши работы",wp:"До и после, изготовленные ключи и выезды.",gn:"Во вкладках «Ключи» и «Выезды» пока места под фото.",n1:"Услуги",n2:"Выезд",n3:"Как работаем",n4:"Вопросы",n5:"Контакты",nb:"Написать",
 h1:"Автоключи, вскрытие авто и прошивка ЭБУ",lead:"Изготавливаем и программируем ключи, открываем автомобиль при утере всех ключей и приезжаем туда, где стоит машина.",cta1:"Узнать цену",cta2:"Все услуги",
 s1:"Изготовление ключей",s1p:"Дубликаты, новые ключи с чипом и пульты.",s2:"Утеря всех ключей",s2p:"Вскрытие автомобиля и новый ключ без оригинала.",s3:"Выездной сервис",s3p:"Приедем домой, на работу или на трассу со всем оборудованием.",
 svh:"Услуги",svp:"Работаем с иммобилайзерами, транспондерами и блоками управления большинства марок. Совместимость с вашей машиной проверим по номеру или VIN.",
@@ -282,6 +331,31 @@ const draw=()=>{
  <text x="${x1}" y="${y1+30}" text-anchor="middle" font-size="14" fill="#fff" font-family="Golos Text,sans-serif">${lang==="ru"?"ваша машина":"tu coche"}</text>`;
  const p=document.getElementById("rp");p.style.setProperty("--len",Math.ceil(p.getTotalLength()));
 };
+const BR=[["SEAT","Ibiza, León, Arona, Ateca"],["Volkswagen","Golf, Polo, Passat, Tiguan"],["Renault","Clio, Mégane, Captur, Kangoo"],["Peugeot","208, 308, 2008, 3008"],["Citroën","C3, C4, Berlingo"],["Toyota","Corolla, Yaris, C-HR, RAV4"],["Ford","Fiesta, Focus, Kuga, Transit"],["Opel","Corsa, Astra, Mokka"],["Kia","Ceed, Sportage, Rio, Niro"],["Hyundai","i20, i30, Tucson, Kona"],["Nissan","Micra, Qashqai, Juke"],["Dacia","Sandero, Duster, Logan"],["Škoda","Fabia, Octavia, Karoq"],["Fiat","500, Panda, Tipo"],["Audi","A3, A4, Q3, Q5"],["BMW","Serie 1, Serie 3, X1, X3"],["Mercedes-Benz","Clase A, C, E, Vito"],["Mazda","2, 3, CX-30, CX-5"]];
+const bl=document.getElementById("brands-list"),bq=document.getElementById("bq"),be=document.getElementById("bempty");
+bl.innerHTML=BR.map(([b,m])=>`<div class="brand" data-s="${esc((b+" "+m).toLowerCase())}"><b>${esc(b)}</b><span>${esc(m)}</span></div>`).join("");
+const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+bq.addEventListener("input",()=>{const q=norm(bq.value.trim());let n=0;bl.querySelectorAll(".brand").forEach(c=>{const ok=!q||norm(c.dataset.s).includes(q);c.hidden=!ok;if(ok)n++});be.style.display=n?"none":"block"});
+const GT={es:[["all","Todos"],["ba","Antes y después"],["key","Llaves"],["out","Salidas"]],ru:[["all","Все"],["ba","До и после"],["key","Ключи"],["out","Выезды"]]};
+const GI=[
+ {t:"ba",img:"works/ba1.jpg",es:["Llave plegable renovada","Carcasa gastada sustituida, placa y chip trasladados"],ru:["Обновлённый выкидной ключ","Замена изношенного корпуса, перенос платы и чипа"]},
+ {t:"ba",img:"works/ba2.jpg",es:["Mando de tres botones","Carcasa, botones y hoja nuevos"],ru:["Пульт на три кнопки","Новый корпус, кнопки и лезвие"]},
+ {t:"ba",img:"works/ford.jpg",es:["Ford","Mando antiguo sustituido por uno nuevo programado"],ru:["Ford","Старый брелок заменён новым с пропиской"]},
+ {t:"ba",img:"works/toyota.jpg",es:["Toyota","Llave nueva con carcasa original y chip programado"],ru:["Toyota","Новый ключ в корпусе с родным логотипом и прописанным чипом"]},
+ {t:"ba",img:"works/bmw.jpg",es:["BMW","Llave antigua cambiada por una de nuevo estilo"],ru:["BMW","Старый ключ заменён на ключ нового образца"]},
+ {t:"ba",img:"works/mercedes.jpg",es:["Mercedes-Benz","Llave inteligente nueva programada"],ru:["Mercedes-Benz","Новый смарт-ключ с пропиской"]},
+ {t:"key",es:["Llave con mando programada","Copia con chip y botones"],ru:["Ключ с пультом","Дубликат с чипом и кнопками"]},
+ {t:"key",es:["Llave inteligente keyless","Programación y borrado de la perdida"],ru:["Смарт-ключ keyless","Прописка и удаление утерянного"]},
+ {t:"out",es:["Pérdida total en la calle","Apertura y llave nueva en el sitio"],ru:["Утеря всех ключей на улице","Вскрытие и новый ключ на месте"]},
+ {t:"out",es:["Servicio en garaje","Programación de centralita a domicilio"],ru:["Выезд в гараж","Прошивка ЭБУ на месте"]}];
+const icon={key:'<svg width="56" height="56" viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="1.8"><rect x="4" y="3" width="13" height="20" rx="5"/><circle cx="10.5" cy="9" r="2"/><circle cx="10.5" cy="16" r="2"/><path d="M17 13h9v3h-3v3h-3v-3h-3" stroke="#f5a000"/></svg>',out:'<svg width="60" height="60" viewBox="0 0 30 30" fill="none" stroke="#111" stroke-width="1.8"><path d="M3 19h2l3-7h12l4 7h3v5H3z"/><circle cx="9" cy="24" r="2.5"/><circle cx="21" cy="24" r="2.5"/><path d="M15 3c-3 0-5 2-5 4.5 0 3 5 7 5 7s5-4 5-7C20 5 18 3 15 3z" stroke="#f5a000"/></svg>'};
+let gf="ba";
+const gal=()=>{
+ document.getElementById("gtabs").innerHTML=GT[lang].map(([k,n])=>`<button data-f="${k}" aria-pressed="${k===gf}">${esc(n)}</button>`).join("");
+ const B=lang==="ru"?["До","После"]:["Antes","Después"];
+ document.getElementById("gal").innerHTML=GI.map(g=>`<figure class="ph"${gf!=="all"&&g.t!==gf?" hidden":""}>${g.img?`<div class="img pic"><img src="${g.img}" alt="${esc(g[lang][0])}: ${B[0]} / ${B[1]}" loading="lazy" width="900" height="450"><i class="tag l">${B[0]}</i><i class="tag r">${B[1]}</i></div>`:`<div class="img">${icon[g.t]}</div>`}<figcaption><b>${esc(g[lang][0])}</b><span>${esc(g[lang][1])}</span></figcaption></figure>`).join("");
+};
+document.getElementById("gtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gf=b.dataset.f;gal()});
 const apply=l=>{
  lang=l;const D=l==="ru"?RU:ES;
  els.forEach(e=>{const v=D[e.dataset.i];if(v)e.textContent=v});
@@ -292,6 +366,7 @@ const apply=l=>{
  document.getElementById("f-svc").innerHTML=svcKeys.map(k=>`<option>${esc(D[k])}</option>`).join("")+`<option>${l==="ru"?"Другое":"Otro"}</option>`;
  try{localStorage.setItem("kp-lang",l)}catch(e){}
  draw();
+ gal();
 };
 document.getElementById("l-es").addEventListener("click",()=>apply("es"));
 document.getElementById("l-ru").addEventListener("click",()=>apply("ru"));
