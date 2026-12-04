@@ -86,12 +86,13 @@ nav .links a:hover{color:var(--ink)}
 .brands-band{background:#ffffffd9}
 .bsearch{max-width:360px;margin-bottom:18px}
 .brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
-.brand{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.brand{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:5px 5px;display:flex;flex-direction:column;gap:4px}
 .brand b{font:900 17px Unbounded,sans-serif;letter-spacing:-.01em;display:flex;align-items:center;gap:8px}
 .brand b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--or);flex:none}
 .brand span{color:var(--mute);font-size:14px}
 .brand[hidden]{display:none}
 .bempty{color:var(--mute);display:none}
+@media(min-width:1024px){.brands{grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}.brand{gap:0}.brand b{font-size:15px}.brand span{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .tabs button{font:600 15px "Golos Text",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
 .tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -336,7 +337,7 @@ const draw=()=>{
  <text x="${x1}" y="${y1+30}" text-anchor="middle" font-size="14" fill="#fff" font-family="Golos Text,sans-serif">${lang==="ru"?"ваша машина":"tu coche"}</text>`;
  const p=document.getElementById("rp");p.style.setProperty("--len",Math.ceil(p.getTotalLength()));
 };
-const BR=[["SEAT","Ibiza, León, Arona, Ateca"],["Volkswagen","Golf, Polo, Passat, Tiguan"],["Renault","Clio, Mégane, Captur, Kangoo"],["Peugeot","208, 308, 2008, 3008"],["Citroën","C3, C4, Berlingo"],["Toyota","Corolla, Yaris, C-HR, RAV4"],["Ford","Fiesta, Focus, Kuga, Transit"],["Opel","Corsa, Astra, Mokka"],["Kia","Ceed, Sportage, Rio, Niro"],["Hyundai","i20, i30, Tucson, Kona"],["Nissan","Micra, Qashqai, Juke"],["Dacia","Sandero, Duster, Logan"],["Škoda","Fabia, Octavia, Karoq"],["Fiat","500, Panda, Tipo"],["Audi","A3, A4, Q3, Q5"],["BMW","Serie 1, Serie 3, X1, X3"],["Mercedes-Benz","Clase A, C, E, Vito"],["Mazda","2, 3, CX-30, CX-5"]];
+const BR=[["SEAT","Ibiza, León, Arona, Ateca"],["Volkswagen","Golf, Polo, Passat, Tiguan"],["Renault","Clio, Mégane, Captur, Kangoo"],["Peugeot","208, 308, 2008, 3008"],["Citroën","C3, C4, Berlingo"],["Toyota","Corolla, Yaris, C-HR, RAV4"],["Ford","Fiesta, Focus, Kuga, Transit"],["Opel","Corsa, Astra, Mokka"],["Kia","Ceed, Sportage, Rio, Niro"],["Hyundai","i20, i30, Tucson, Kona"],["Nissan","Micra, Qashqai, Juke"],["Škoda","Fabia, Octavia, Karoq"],["Fiat","500, Panda, Tipo"],["Audi","A3, A4, Q3, Q5"],["BMW","Serie 1, Serie 3, X1, X3"],["Mercedes-Benz","Clase A, C, E, Vito"]];
 const bl=document.getElementById("brands-list"),bq=document.getElementById("bq"),be=document.getElementById("bempty");
 bl.innerHTML=BR.map(([b,m])=>`<div class="brand" data-s="${esc((b+" "+m).toLowerCase())}"><b>${esc(b)}</b><span>${esc(m)}</span></div>`).join("");
 const norm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
