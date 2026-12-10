@@ -66,6 +66,10 @@ nav .links a:hover{color:var(--ink)}
 .svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .grp{border:2px solid var(--ink);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:16px}
 .grp.k{background:var(--ink);color:#fff}
+.grp.wide{grid-column:1/-1}
+.grp.wide ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 32px}
+@media(max-width:720px){.grp.wide ul{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:1024px){.svc{grid-template-columns:repeat(3,minmax(0,1fr))}.grp.wide{grid-column:auto}.grp.wide ul{grid-template-columns:minmax(0,1fr)}}
 .grp.k li span{color:#c4c7cc}
 .grp .gh{display:flex;align-items:center;gap:14px}
 .grp .ic{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--or)}
@@ -160,7 +164,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 <div class="wrap">
   <div>
     <h1 class="hl"><span data-i="h1a">Llaves de coche</span><span data-i="h1b">Aperturas de emergencia</span><span data-i="h1c">Programación de centralitas</span></h1>
-    <p class="lead" data-i="lead">Fabricamos y programamos llaves, abrimos el vehículo cuando se han perdido todas las llaves y vamos donde esté tu coche.</p>
+    <p class="lead" data-i="lead">Fabricamos y programamos llaves, abrimos el vehículo sin daños cuando se han perdido todas las llaves y nos desplazamos al lugar donde se encuentra tu coche.</p>
     <div class="cta">
       <a class="btn dk" href="https://wa.me/34641039966"><svg width="22" height="22" viewBox="0 0 24 24" fill="#25d366"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg><span data-i="cta1">Pedir presupuesto</span></a>
       <a class="btn ln" href="#services" data-i="cta2">Ver servicios</a>
@@ -204,6 +208,15 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
         <li><div><b data-i="e5">Copia de seguridad siempre</b><span data-i="e5p">Guardamos el archivo original antes de cualquier cambio y te lo entregamos.</span></div></li>
       </ul>
     </article>
+    <article class="grp wide">
+      <div class="gh"><span class="ic"><svg width="32" height="35" viewBox="115 55 370 400" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-label="SRS Airbag"><circle cx="230" cy="157" r="93" fill="#111"/><circle cx="370" cy="103" r="39" fill="#111"/><path d="M383 192 338 288" stroke="#111" stroke-width="72"/><path d="M310 300H232L150 420" stroke="#111" stroke-width="54"/><path d="M430 147 456 119" stroke="#f5a000" stroke-width="50"/><path d="M430 147 456 119" stroke="#111" stroke-width="30"/><path d="M296 256 372 388" stroke="#f5a000" stroke-width="50"/><path d="M296 256 372 388" stroke="#111" stroke-width="30"/></svg></span><h3 data-i="e6">Reparación y recuperación de centralitas de Airbag</h3></div>
+      <ul>
+        <li><div><b data-i="a1">Diagnosis del sistema Airbag</b><span data-i="a1p">Lectura de errores cuando se enciende el testigo de Airbag en el cuadro.</span></div></li>
+        <li><div><b data-i="a2">Borrado de datos de colisión</b><span data-i="a2p">Recuperamos la centralita bloqueada tras un accidente sin cambiarla por una nueva.</span></div></li>
+        <li><div><b data-i="a3">Reparación de la centralita</b><span data-i="a3p">Diagnóstico y reparación de la electrónica de la unidad.</span></div></li>
+        <li><div><b data-i="a4">Programación tras sustitución</b><span data-i="a4p">Adaptación de una centralita nueva o usada a tu vehículo.</span></div></li>
+      </ul>
+    </article>
   </div>
   <div class="extra">
     <div><b data-i="x1">Diagnosis</b><span data-i="x1p">Lectura de errores de todos los módulos y parámetros en vivo.</span></div>
@@ -241,7 +254,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
   </div>
   <div class="tabs" role="group" aria-label="Filtro" id="gtabs"></div>
   <div class="gal" id="gal"></div>
-  <p class="gnote" data-i="gn">En las pestañas «Llaves» y «Salidas» hay espacios de muestra hasta tener fotos.</p>
 </div></section>
 
 <section class="band" id="how"><div class="wrap">
@@ -293,12 +305,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 
 <script>
 {
-const RU={n6:"Марки",n7:"Работы",bh:"Марки, с которыми работаем",bp:"Ключи, пульты и ЭБУ для самых популярных марок. Если вашей нет в списке, напишите: проверим по VIN.",bl:"Найдите свою марку или модель",be:"В списке нет, но напишите нам: возможны и многие другие марки.",wh:"Наши работы",wp:"До и после, изготовленные ключи и выезды.",gn:"Во вкладках «Ключи» и «Выезды» пока места под фото.",n1:"Услуги",n2:"Выезд",n3:"Как работаем",n4:"Вопросы",n5:"Контакты",nb:"Написать",
-h1a:"Автоключи",h1b:"Аварийное вскрытие авто",h1c:"Прошивка ЭБУ",lead:"Изготавливаем и программируем ключи, открываем автомобиль при утере всех ключей и приезжаем туда, где стоит машина.",cta1:"Узнать цену",cta2:"Все услуги",
+const RU={n6:"Марки",n7:"Работы",bh:"Марки, с которыми работаем",bp:"Ключи, пульты и ЭБУ для самых популярных марок. Если вашей нет в списке, напишите: проверим по VIN.",bl:"Найдите свою марку или модель",be:"В списке нет, но напишите нам: возможны и многие другие марки.",wh:"Наши работы",wp:"До и после, изготовленные ключи и выезды.",n1:"Услуги",n2:"Выезд",n3:"Как работаем",n4:"Вопросы",n5:"Контакты",nb:"Написать",
+h1a:"Автоключи",h1b:"Аварийное вскрытие авто",h1c:"Прошивка ЭБУ",lead:"Изготавливаем и программируем ключи, без повреждения открываем автомобиль при утере всех ключей, выезжаем на место где находится ваш автомобиль.",cta1:"Узнать цену",cta2:"Все услуги",
 s1:"Изготовление ключей",s1p:"Дубликаты, новые ключи с чипом и пульты.",s2:"Утеря всех ключей",s2p:"Вскрытие автомобиля и новый ключ без оригинала.",s3:"Выездной сервис",s3p:"Приедем домой, на работу или на трассу со всем оборудованием.",
 svh:"Услуги",svp:"Работаем с иммобилайзерами, транспондерами и блоками управления большинства марок. Совместимость с вашей машиной проверим по номеру или VIN.",
 g1:"Автомобильные ключи",k1:"Дубликат ключа с чипом",k1p:"Нарезка лезвия и прописка чипа в иммобилайзер.",k2:"Клонирование транспондера",k2p:"Копируем чип вашего ключа на новый, не трогая электронику машины.",k3:"Новый ключ при утере всех",k3p:"Восстанавливаем доступ через иммобилайзер или ЭБУ, на месте.",k4:"Смарт-ключи и keyless",k4p:"Прописка новых ключей и удаление утерянных, чтобы ими нельзя было открыть машину.",k5:"Ремонт корпусов и пультов",k5p:"Новый корпус, кнопки и батарейка, перенос платы и чипа.",
-g2:"ЭБУ и чип-тюнинг",e1:"Чип-тюнинг Stage 1",e1p:"Калибровка прошивки под стандартное железо: больше мощности и момента, ровнее тяга.",e2:"Stage 2 и индивидуальная калибровка",e2p:"Под доработанный впуск и выпуск, с логированием на ходу.",e3:"Программирование и замена ЭБУ",e3p:"Прошивка нового или б/у блока, перенос иммобилайзера, обновление ПО.",e4:"Восстановление после неудачной прошивки",e4p:"Оживляем блок и возвращаем заводское ПО.",e5:"Всегда резервная копия",e5p:"Сохраняем оригинальный файл до любых изменений и отдаём его вам.",
+g2:"ЭБУ и чип-тюнинг",e1:"Чип-тюнинг Stage 1",e1p:"Калибровка прошивки под стандартное железо: больше мощности и момента, ровнее тяга.",e2:"Stage 2 и индивидуальная калибровка",e2p:"Под доработанный впуск и выпуск, с логированием на ходу.",e3:"Программирование и замена ЭБУ",e3p:"Прошивка нового или б/у блока, перенос иммобилайзера, обновление ПО.",e4:"Восстановление после неудачной прошивки",e4p:"Оживляем блок и возвращаем заводское ПО.",e6:"Ремонт и восстановление блоков управления Airbag",a1:"Диагностика системы Airbag",a1p:"Чтение ошибок, когда на приборной панели горит лампа Airbag.",a2:"Сброс данных об аварии",a2p:"Восстанавливаем заблокированный после ДТП блок без замены на новый.",a3:"Ремонт блока",a3p:"Диагностика и ремонт электроники блока.",a4:"Программирование после замены",a4p:"Адаптация нового или б/у блока к вашему автомобилю.",e5:"Всегда резервная копия",e5p:"Сохраняем оригинальный файл до любых изменений и отдаём его вам.",
 x1:"Диагностика",x1p:"Чтение ошибок всех блоков и живые параметры.",x2:"Автоэлектрика",x2p:"Утечки тока, проводка, разъёмы и датчики.",x3:"Иммобилайзеры",x3p:"Ремонт, замена и согласование блоков.",x4:"Доп. оборудование",x4p:"Сигнализации, автозапуск, камеры и парктроники.",
 mh:"Приедем туда, где ваша машина",mp1:"Если потеряны все ключи или машина не заводится, эвакуатор не нужен. Приезжаем с оборудованием и делаем всё на месте.",mp2:"Напишите в WhatsApp локацию, марку, модель и год, и мы назовём цену и время приезда.",mb:"Отправить локацию в WhatsApp",
 hh:"Как мы работаем",t1:"Сообщение",t1p:"Вы пишете марку, год и что нужно. По VIN сразу проверим совместимость.",t2:"Диагностика",t2p:"Считываем блоки и сохраняем резервную копию ПО и данных иммобилайзера.",t3:"Работа",t3p:"Делаем ключ или прошивку. Цену согласуем заранее и без вас не меняем.",t4:"Проверка",t4p:"Финальная диагностика, тест-драйв после тюнинга и передача всех файлов.",
@@ -319,7 +331,7 @@ ru:[
  ["Удаляете катализатор, сажевый фильтр или EGR?","Нет. Отключение экологических систем нарушает закон, такие работы мы не делаем."]]};
 const els=[...document.querySelectorAll("[data-i]")];
 const ES={};els.forEach(e=>ES[e.dataset.i]=e.textContent);
-const svcKeys=["k1","k2","k3","k4","k5","e1","e2","e3","e4","x1","x2"];
+const svcKeys=["k1","k2","k3","k4","k5","e1","e2","e3","e4","e6","x1","x2"];
 let lang="es";
 const esc=t=>t.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const s=document.getElementById("route");
